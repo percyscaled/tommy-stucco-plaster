@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tommy Stucco & Plaster · Miami, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF6;
+    --sand: #E8DDD0;
+    --tan: #C9B8A4;
+    --terracotta: #C4714A;
+    --terracotta-dark: #A05A38;
+    --charcoal: #2C2416;
+    --mid: #6B5D4F;
+    --light-mid: #9A8B7E;
+    --gold: #B8944A;
+    --gold-light: #D4B06A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(253,250,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sand);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--charcoal); letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--terracotta); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--mid);
+    font-size: 0.88rem; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-cta {
+    background: var(--terracotta);
+    color: #fff !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--terracotta-dark) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,113,74,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--sand); border-radius: 100px;
+    padding: 6px 16px; margin-bottom: 32px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--terracotta);
+    width: fit-content;
+  }
+  .hero-badge::before { content: '◆'; font-size: 0.6rem; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+  .hero h1 em { font-style: italic; color: var(--terracotta); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--mid); line-height: 1.7;
+    max-width: 440px; margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--terracotta); color: #fff;
+    padding: 15px 32px; border-radius: 2px;
+    font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    border: 2px solid var(--terracotta);
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--terracotta-dark); border-color: var(--terracotta-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--charcoal);
+    padding: 15px 32px; border-radius: 2px;
+    font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: all 0.2s;
+    border: 2px solid var(--tan);
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--charcoal); }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 56px;
+    padding-top: 40px; border-top: 1px solid var(--sand);
+  }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700; color: var(--charcoal);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; color: var(--light-mid);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+  .hero-right {
+    position: relative;
+    background: var(--sand);
+    overflow: hidden;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 28px, rgba(196,113,74,0.06) 28px, rgba(196,113,74,0.06) 30px),
+      repeating-linear-gradient(-45deg, transparent, transparent 28px, rgba(196,113,74,0.06) 28px, rgba(196,113,74,0.06) 30px);
+  }
+  .hero-card {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--warm-white);
+    border-radius: 4px;
+    padding: 40px;
+    width: 320px;
+    box-shadow: 0 24px 80px rgba(44,36,22,0.12);
+  }
+  .hero-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--charcoal); margin-bottom: 4px;
+  }
+  .hero-card-sub { font-size: 0.82rem; color: var(--light-mid); margin-bottom: 28px; }
+  .hero-card-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 10px; }
+  .hero-card-review {
+    font-size: 0.88rem; color: var(--mid); line-height: 1.65;
+    font-style: italic; border-left: 3px solid var(--terracotta);
+    padding-left: 14px; margin-bottom: 20px;
+  }
+  .hero-card-author { font-size: 0.78rem; color: var(--light-mid); }
+  .hero-floating {
+    position: absolute; bottom: 40px; right: 40px;
+    background: var(--terracotta); color: #fff;
+    padding: 16px 20px; border-radius: 4px;
+    text-align: center;
+  }
+  .hero-floating-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; line-height: 1;
+  }
+  .hero-floating-txt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.88; }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--charcoal); color: var(--sand);
+    padding: 14px 0; overflow: hidden;
+  }
+  .ticker-track {
+    display: flex; gap: 60px;
+    animation: ticker 22s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-size: 0.82rem; text-transform: uppercase;
+    letter-spacing: 0.12em; display: flex; align-items: center; gap: 20px;
+  }
+  .ticker-dot { color: var(--terracotta); font-size: 0.6rem; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 80px; }
+  .section-label {
+    font-size: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--terracotta);
+    font-weight: 600; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--terracotta);
+  }
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; color: var(--charcoal);
+    line-height: 1.15; margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--mid); line-height: 1.7;
+    max-width: 540px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--warm-white); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--sand);
+    border: 2px solid var(--sand);
+  }
+  .service-card {
+    background: var(--warm-white);
+    padding: 40px 36px;
+    transition: background 0.25s, transform 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--terracotta);
+    transition: width 0.3s;
+  }
+  .service-card:hover::before { width: 100%; }
+  .service-card:hover { background: var(--cream); }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700;
+    color: var(--sand); line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.25s;
+  }
+  .service-card:hover .service-num { color: rgba(196,113,74,0.2); }
+  .service-title {
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--charcoal); margin-bottom: 12px;
+  }
+  .service-desc { font-size: 0.9rem; color: var(--mid); line-height: 1.65; }
+
+  /* ── WHY US ── */
+  #why { background: var(--cream); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .why-left {}
+  .why-items { display: flex; flex-direction: column; gap: 0; margin-top: 48px; }
+  .why-item {
+    display: flex; gap: 24px; align-items: flex-start;
+    padding: 28px 0; border-bottom: 1px solid var(--sand);
+  }
+  .why-item:first-child { border-top: 1px solid var(--sand); }
+  .why-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--terracotta); border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; color: #fff;
+  }
+  .why-content h3 {
+    font-size: 1rem; font-weight: 600;
+    color: var(--charcoal); margin-bottom: 6px;
+  }
+  .why-content p { font-size: 0.88rem; color: var(--mid); line-height: 1.65; }
+  .why-right {
+    position: sticky; top: 120px;
+  }
+  .why-feature-box {
+    background: var(--charcoal); color: var(--cream);
+    padding: 52px 44px; border-radius: 4px;
+  }
+  .why-feature-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .why-feature-box p { font-size: 0.92rem; line-height: 1.7; opacity: 0.82; margin-bottom: 36px; }
+  .why-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 36px; }
+  .why-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--gold-light);
+  }
+  .why-stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; margin-top: 4px; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--warm-white); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 60px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: calc(12.5% + 16px); right: calc(12.5% + 16px);
+    height: 1px; background: var(--sand);
+  }
+  .step { padding: 0 28px; text-align: center; }
+  .step-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--cream); border: 2px solid var(--tan);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--terracotta);
+    position: relative; z-index: 1;
+  }
+  .step h3 { font-size: 1rem; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; }
+  .step p { font-size: 0.87rem; color: var(--mid); line-height: 1.65; }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--cream); }
+  .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+  .rating-badge {
+    background: var(--charcoal); color: var(--cream);
+    padding: 20px 28px; border-radius: 4px; text-align: center;
+  }
+  .rating-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700; line-height: 1;
+  }
+  .rating-stars { color: var(--gold); font-size: 0.9rem; margin: 4px 0; }
+  .rating-count { font-size: 0.75rem; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.08em; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .review-card {
+    background: var(--warm-white); padding: 32px;
+    border-radius: 4px; border: 1px solid var(--sand);
+  }
+  .review-stars { color: var(--gold); margin-bottom: 14px; }
+  .review-text {
+    font-size: 0.9rem; color: var(--mid); line-height: 1.7;
+    font-style: italic; margin-bottom: 20px;
+  }
+  .review-author { font-size: 0.78rem; color: var(--light-mid); font-weight: 500; }
+  .review-author strong { color: var(--charcoal); font-weight: 600; }
+
+  /* ── AREAS ── */
+  #areas { background: var(--warm-white); }
+  .areas-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+  .area-chip {
+    background: var(--cream); border: 1px solid var(--sand);
+    padding: 10px 20px; border-radius: 100px;
+    font-size: 0.88rem; color: var(--mid);
+    transition: all 0.2s; cursor: default;
+  }
+  .area-chip:hover { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--charcoal); color: var(--cream); padding: 100px 80px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+  .contact-left .section-label { color: var(--gold-light); }
+  .contact-left .section-label::after { background: var(--gold-light); }
+  .contact-left .section-h2 { color: var(--cream); }
+  .contact-left .section-sub { color: rgba(253,250,246,0.65); max-width: 380px; }
+  .contact-info { margin-top: 48px; display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(253,250,246,0.08);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .contact-item-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(253,250,246,0.45); margin-bottom: 3px; }
+  .contact-item-val { font-size: 0.95rem; color: var(--cream); }
+  .contact-form { background: var(--warm-white); padding: 44px; border-radius: 4px; }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--charcoal); margin-bottom: 28px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block; font-size: 0.78rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--mid); margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid var(--sand); border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem; color: var(--charcoal);
+    background: var(--warm-white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--terracotta); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; padding: 15px;
+    background: var(--terracotta); color: #fff;
+    border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--terracotta-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1a1208; color: rgba(253,250,246,0.5);
+    padding: 40px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: rgba(253,250,246,0.8);
+  }
+  .footer-logo span { color: var(--terracotta); }
+  footer p { font-size: 0.8rem; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(253,250,246,0.45); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--terracotta); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge { animation: fadeUp 0.6s ease both; }
+  .hero h1 { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-card { animation: fadeUp 0.8s 0.3s ease both; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 24px 40px; }
+    .hero-right { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; gap: 40px; }
+    .why-right { position: static; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-steps::before { display: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    #contact { padding: 70px 24px; }
+    footer { flex-direction: column; gap: 20px; padding: 32px 24px; text-align: center; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tommy <span>Stucco</span> & Plaster</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why">About</a>
+    <a href="#process">Process</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact" class="nav-cta">Free Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge">Miami's Premier Plasterers</div>
+    <h1>Crafted With<br><em>Precision.</em></h1>
+    <p class="hero-sub">Stucco & plaster specialists serving Miami-Dade County for over 15 years. Tommy personally oversees every project — no shortcuts, no subcontracting.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request Free Estimate</a>
+      <a href="tel:3057480930" class="btn-secondary">(305) 748-0930</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">4.9★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-val">96+</div>
+        <div class="stat-label">5-Star Reviews</div>
+      </div>
+      <div>
+        <div class="stat-val">15+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-card">
+      <div class="hero-card-title">Tommy Stucco & Plaster</div>
+      <div class="hero-card-sub">Licensed & Insured · Miami, FL</div>
+      <div class="hero-card-stars">★★★★★</div>
+      <div class="hero-card-review">"There is no one better. Tommy and his team are professional, always on time and do incredible work. Fairest price for the best quality we could find."</div>
+      <div class="hero-card-author">Verified Client · Google Review · Miami, FL</div>
+    </div>
+    <div class="hero-floating">
+      <div class="hero-floating-num">100%</div>
+      <div class="hero-floating-txt">Licensed &amp; Insured</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Exterior Stucco</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Interior Plastering</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Stucco Repair</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Custom Textures</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> New Construction</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Commercial Projects</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Miami-Dade County</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Free Estimates</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Exterior Stucco</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Interior Plastering</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Stucco Repair</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Custom Textures</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> New Construction</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Commercial Projects</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Miami-Dade County</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Free Estimates</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-h2">Our Services</h2>
+    </div>
+    <p class="section-sub" style="margin-bottom:0;">From single-family homes to large commercial projects — delivered with the same precision and care every time.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Exterior Stucco</div>
+      <p class="service-desc">Full exterior stucco applications for homes and commercial buildings. Three-coat systems, one-coat systems, and synthetic stucco (EIFS) installed to South Florida code standards.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Interior Plastering</div>
+      <p class="service-desc">Expert interior plaster finishes from smooth Level 5 to decorative Venetian. We match existing textures seamlessly and create new custom finishes to your exact specification.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Stucco Repair</div>
+      <p class="service-desc">Crack repair, patch work, and full section replacement. We identify underlying moisture issues and fix the root cause before recoating — no shortcuts, no recurring problems.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-title">Custom Textures</div>
+      <p class="service-desc">From Spanish lace to Santa Barbara smooth, Mediterranean bands to modern sand finish. Tommy specialises in complex custom textures that most contractors won't attempt.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-title">New Construction</div>
+      <p class="service-desc">Preferred stucco sub for general contractors across Miami-Dade. We work on tight schedules, coordinate with other trades, and never hold up a project.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-title">Commercial Projects</div>
+      <p class="service-desc">Office buildings, retail spaces, HOA common areas, and multi-family complexes. We handle large-scale commercial stucco with the precision and reliability commercial clients demand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-left">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-h2">Miami's Trusted<br>Plasterers.</h2>
+      <div class="why-items">
+        <div class="why-item">
+          <div class="why-icon">👷</div>
+          <div class="why-content">
+            <h3>Owner On Every Job</h3>
+            <p>Tommy doesn't send a crew and disappear. He works alongside his team on every project, ensuring the standard he's known for is delivered every single time — regardless of job size.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🕐</div>
+          <div class="why-content">
+            <h3>On Time, Every Time</h3>
+            <p>We show up when we say we will. We finish when we say we will. In Miami's contractor market, that alone puts us in a different class from most.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">✅</div>
+          <div class="why-content">
+            <h3>Fully Licensed & Insured</h3>
+            <p>Fully licensed, fully insured, and always permitted when required. You're protected on every project, and our work meets or exceeds Miami-Dade building codes.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💲</div>
+          <div class="why-content">
+            <h3>Fair, Transparent Pricing</h3>
+            <p>We give you a clear, detailed estimate and we stick to it. No surprises, no hidden costs after the job starts. Competitive pricing for work that actually lasts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right">
+      <div class="why-feature-box">
+        <h3>15+ Years in Miami-Dade</h3>
+        <p>Tommy Plastering LLC has been the first call for homeowners and contractors across Miami-Dade for over 15 years. We don't subcontract. Tommy personally oversees every job — from the first estimate to the final inspection.</p>
+        <div class="why-stats-grid">
+          <div>
+            <div class="why-stat-val">96+</div>
+            <div class="why-stat-label">5-Star Reviews</div>
+          </div>
+          <div>
+            <div class="why-stat-val">4.9★</div>
+            <div class="why-stat-label">Google Rating</div>
+          </div>
+          <div>
+            <div class="why-stat-val">15+</div>
+            <div class="why-stat-label">Years Experience</div>
+          </div>
+          <div>
+            <div class="why-stat-val">100%</div>
+            <div class="why-stat-label">Licensed & Insured</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-h2">Simple Process,<br>Exceptional Results.</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-circle">1</div>
+      <h3>Free Consultation</h3>
+      <p>Call, text, or fill out our form. Tommy will visit your property personally to assess the scope and provide a detailed written estimate — at no cost.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">2</div>
+      <h3>Custom Proposal</h3>
+      <p>You receive a clear, itemised quote with material choices, timeline, and total cost. No vague estimates — you know exactly what you're getting before signing.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">3</div>
+      <h3>Expert Execution</h3>
+      <p>Tommy's team arrives on time and works with precision. The site is kept clean throughout. Tommy checks quality at every stage — not just at the end.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">4</div>
+      <h3>Final Walk-Through</h3>
+      <p>Before we consider a job done, we walk the entire project with you. Every detail is reviewed. You don't pay until you're 100% satisfied with the results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div>
+      <div class="section-label">Client Reviews</div>
+      <h2 class="section-h2">What They Say.</h2>
+    </div>
+    <div class="rating-badge">
+      <div class="rating-num">4.9</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">Based on 96+ Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"There is no one better. Tommy and his team are professional, always on time and do incredible work. They offered the fairest price for the best quality work that we could find."</p>
+      <div class="review-author"><strong>Verified Client</strong> · Google Review · Miami, FL</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Tommy is the definition of a professional. After researching and talking to several other companies, I chose Tommy. He was on time, confident, and the results were exactly what I envisioned."</p>
+      <div class="review-author"><strong>Property Owner</strong> · Google Review · Coral Gables, FL</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Great quality stucco work at a great price! Tommy's crew took their time to get the edges correct. They even repaired stucco my roofing company damaged at no extra charge."</p>
+      <div class="review-author"><strong>Homeowner</strong> · Google Review · Miami, FL</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Tommy paid close attention to every detail. The work areas were kept clean throughout the entire project, which I really appreciated. Prices were very reasonable for the quality provided."</p>
+      <div class="review-author"><strong>Residential Client</strong> · Google Review · Miami, FL</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"We wanted new stucco trim for the front of our house. Tommy's reviews speak for themselves — and he delivered. His team did a wonderful job. Communication was excellent from quote to completion."</p>
+      <div class="review-author"><strong>Homeowner</strong> · Google Review · Miami-Dade, FL</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Tommy is helpful, calm, responsive and reliable. His crew repaired multiple areas including work damaged by another contractor. His standard of workmanship is exceptional. Highly recommend."</p>
+      <div class="review-author"><strong>Verified Client</strong> · Google Review · South Miami, FL</div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section id="areas">
+  <div class="section-label">Coverage</div>
+  <h2 class="section-h2">Serving All of Miami-Dade.</h2>
+  <p class="section-sub">From Homestead to North Miami, Key Biscayne to Doral — we cover the entire county with the same quality and punctuality on every job.</p>
+  <div class="areas-grid">
+    <div class="area-chip">Miami</div>
+    <div class="area-chip">Coral Gables</div>
+    <div class="area-chip">Brickell</div>
+    <div class="area-chip">Coconut Grove</div>
+    <div class="area-chip">Hialeah</div>
+    <div class="area-chip">Doral</div>
+    <div class="area-chip">Kendall</div>
+    <div class="area-chip">Homestead</div>
+    <div class="area-chip">North Miami</div>
+    <div class="area-chip">South Miami</div>
+    <div class="area-chip">Pinecrest</div>
+    <div class="area-chip">Key Biscayne</div>
+    <div class="area-chip">Opa-locka</div>
+    <div class="area-chip">Miami Beach</div>
+    <div class="area-chip">Cutler Bay</div>
+    <div class="area-chip">Wynwood</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-h2">Get Your<br><em style="font-style:italic; color: var(--gold-light);">Free</em> Estimate.</h2>
+      <p class="section-sub">Fill in the form or reach out directly. We respond within 1 hour during business hours — and Tommy will personally visit your property for the estimate.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Phone / WhatsApp</div>
+            <div class="contact-item-val">(305) 748-0930</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">Tommyplasteringllc@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-val">3640 NW 52nd St, Miami, FL 33142</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Business Hours</div>
+            <div class="contact-item-val">Mon–Sat · 7:00 AM – 6:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Request a Quote</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" placeholder="john@email.com">
+      </div>
+      <div class="form-group">
+        <label>Phone *</label>
+        <input type="tel" placeholder="(305) 000-0000">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Property Type *</label>
+          <select>
+            <option value="">Select...</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+            <option>New Construction</option>
+            <option>HOA / Multi-Family</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Service Needed *</label>
+          <select>
+            <option value="">Select...</option>
+            <option>Exterior Stucco</option>
+            <option>Interior Plastering</option>
+            <option>Stucco Repair</option>
+            <option>Custom Textures</option>
+            <option>New Construction</option>
+            <option>Commercial Project</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Property Address</label>
+        <input type="text" placeholder="123 Main St, Miami, FL">
+      </div>
+      <div class="form-group">
+        <label>Project Description *</label>
+        <textarea placeholder="Describe your project — size, current condition, finish style preferences, timeline..."></textarea>
+      </div>
+      <button class="form-submit">Send My Request →</button>
+      <p style="font-size:0.75rem; color: var(--light-mid); text-align:center; margin-top:10px;">We'll respond within 1 hour · Free estimates · No spam, ever</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tommy <span>Stucco</span> & Plaster · LLC</div>
+  <p>© 2025 Tommy Stucco & Plaster LLC · Licensed & Insured · Miami-Dade, FL</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
